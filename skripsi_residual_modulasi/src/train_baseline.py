@@ -41,6 +41,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 from xgboost import XGBClassifier
+from tqdm import tqdm
+import time
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -88,6 +90,7 @@ def make_pipeline(model_type: str, cfg: dict, seed: int) -> Pipeline:
             C=cfg["svm_C"], kernel=cfg["svm_kernel"],
             probability=True, class_weight="balanced",
             random_state=seed,
+            cache_size=2000,
         )
     elif model_type == "rf":
         clf = RandomForestClassifier(
@@ -239,6 +242,13 @@ def train_all(
     smoke_test: bool = False,
     duration: str = None,
 ) -> None:
+    proj_root = Path(__file__).resolve().parent.parent
+    if not Path(config_path).exists() and (proj_root / config_path).exists():
+        config_path = str(proj_root / config_path)
+    if not Path(results_dir).exists() and (proj_root / results_dir).exists():
+        results_dir = str(proj_root / results_dir)
+    out_checkpoints_dir = str(proj_root / "checkpoints")
+
     cfg = load_config(config_path)
 
     suffix = f"_p{lpc_order}" if lpc_order != 16 else ""
@@ -283,10 +293,14 @@ def train_all(
     ]
 
     all_metrics = []
-    for exp_id, fg, mt in experiments:
+    pbar = tqdm(experiments, desc="Total Progress Training", unit="model")
+    for exp_id, fg, mt in pbar:
+        pbar.set_description(f"Pelatihan [{exp_id}] ({fg} - {mt})")
         feat_cols = feat_groups.get(fg, [])
         for seed in seeds:
             set_seed(seed)
+            print(f"\n>>> [{exp_id}] Memulai pelatihan model {mt.upper()} pada fitur '{fg}' ({len(feat_cols)} dimensi, {len(df_train)} sampel)...", flush=True)
+            t_start = time.time()
             m = run_experiment(
                 experiment_id   = f"{exp_id}",
                 feature_group   = fg,
@@ -299,9 +313,11 @@ def train_all(
                 seed            = seed,
                 duration        = duration,
                 out_scores      = f"{results_dir}/utterance_scores{suffix}{dur_suffix}.csv",
-                out_checkpoints = "checkpoints",
+                out_checkpoints = out_checkpoints_dir,
                 out_metrics     = f"{results_dir}/metrics{suffix}{dur_suffix}.csv",
             )
+            t_dur = time.time() - t_start
+            print(f">>> [{exp_id}] Pelatihan selesai dalam {t_dur:.1f} detik ({t_dur/60:.2f} menit).\n", flush=True)
             all_metrics.append(m)
 
     print("\n[train_baseline] All experiments completed.")

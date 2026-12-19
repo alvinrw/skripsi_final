@@ -1,0 +1,7 @@
+category,ground_truth,total_files,accuracy_calibrated_E4a,accuracy_calibrated_E4a_pct
+E2TTS_Base,fake,34,0.8823529411764706,88.24%
+F5TTS_Base,fake,34,0.9117647058823529,91.18%
+Laki_laki,real,72,0.19444444444444445,19.44%
+Open_voice,fake,34,1.0,100.0%
+VoxCPM,fake,34,0.8529411764705882,85.29%
+perempuan,real,64,0.125,12.5%

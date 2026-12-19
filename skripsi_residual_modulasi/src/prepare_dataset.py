@@ -55,7 +55,12 @@ def process_dataset(root_dir=".", out_dir="data/processed", seed=42):
         if p.is_file() and p.suffix.lower() in audio_exts:
             str_p = str(p).replace("\\", "/")
             # Abaikan folder internal
-            if "skripsi_residual_modulasi/data/processed" in str_p or "web_cek" in str_p:
+            if (
+                "skripsi_residual_modulasi/data/processed" in str_p
+                or "web_cek" in str_p
+                or "suara_untuk_validasi" in str_p.lower()
+                or "suara_mama" in str_p.lower()
+            ):
                 continue
             all_found.append(p)
             
