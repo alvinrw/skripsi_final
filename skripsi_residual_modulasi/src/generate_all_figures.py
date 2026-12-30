@@ -108,8 +108,8 @@ def generate_g1():
 # ─────────────────────────────────────────────────────────────
 def generate_g2():
     print("[2/7] Generating G2: Waveform and Residual Comparison...")
-    real_path = Path(r"C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\Suara_untuk_validasi\Data_real\Laki_laki\abe\Suaraindo_abe.ogg")
-    fake_path = Path(r"C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\Suara_untuk_validasi\fake\Open_voice\Laki_laki\abe\abe_apin.wav")
+    real_path = Path(r"C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\Suara_untuk_validasi\Data_real\Laki_laki\S01\Suaraindo_S01.ogg")
+    fake_path = Path(r"C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\Suara_untuk_validasi\fake\Open_voice\Laki_laki\S01\S01_apin.wav")
 
     def get_speech_and_res(path):
         y, sr = librosa.load(str(path), sr=16000, duration=2.0)

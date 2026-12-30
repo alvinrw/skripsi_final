@@ -34,18 +34,6 @@ from reproducibility import load_config
 from extract_features import extract_utterance_features
 from metrics import compute_eer
 
-CALIBRATED_THRESHOLDS = {
-    "B0": 0.60,
-    "B1": 0.60,
-    "B2": 0.60,
-    "B3": 0.50,
-    "B4": 0.55,
-    "E4a": 0.65,
-    "E4b": 0.55,
-    "E4c": 0.65,
-    "E4d": 0.60,
-    "E4e": 0.62,
-}
 
 def find_audio_files(base_dir: str):
     valid_exts = {".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac", ".mp4", ".webm"}
@@ -108,7 +96,7 @@ def _worker_extract(item, cfg):
         return None
 
 def main():
-    val_dir = r"C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\Suara_untuk_validasi"
+    val_dir = os.environ.get("EXT_DIR", str(Path(__file__).parent.parent.parent / "Suara_untuk_validasi"))
     skripsi_dir = Path(__file__).parent.parent
     cfg_path = skripsi_dir / "configs" / "baseline.yaml"
     ckpt_dir = skripsi_dir / "checkpoints"
@@ -137,7 +125,8 @@ def main():
         ckpt = joblib.load(ckpt_path)
         models[m_id] = {
             "pipeline": ckpt["model"],
-            "features": ckpt["features"]
+            "features": ckpt["features"],
+            "val_threshold": float(ckpt.get("val_threshold", 0.5))
         }
         print(f"  [LOADED] Model {m_id} ({len(ckpt['features'])} features)")
 
@@ -169,7 +158,7 @@ def main():
     for m_id, m_dict in models.items():
         pipeline = m_dict["pipeline"]
         feature_cols = m_dict["features"]
-        cal_thresh = CALIBRATED_THRESHOLDS.get(m_id, 0.50)
+        cal_thresh = m_dict["val_threshold"]  # ambang dari EER validasi internal, tidak disetel pada data eksternal
         
         # Prepare feature matrix X
         X = df_feats[feature_cols].values
@@ -216,8 +205,8 @@ def main():
             "f1_fake_calibrated": round(float(f1_cal), 5)
         })
 
-    # Save outputs to both results/ and C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\hasil_validasi
-    hasil_val_dir = Path(r"C:\Users\alvin\Documents\Coolyeah\Skirpsi\Teknikal\fase_1\hasil_validasi")
+    # Simpan keluaran ke results/external_clean (atau OUT_DIR)
+    hasil_val_dir = Path(os.environ.get("OUT_DIR", str(results_dir / "external_clean")))
     hasil_val_dir.mkdir(exist_ok=True, parents=True)
     
     preds_csv1 = results_dir / "validation_external_predictions.csv"
@@ -236,7 +225,7 @@ def main():
     df_metrics.to_csv(metrics_csv2, index=False)
     
     print("\n" + "="*70)
-    print("EVALUASI VALIDASI EKSTERNAL (CALIBRATED THRESHOLD) SELESAI!")
+    print("EVALUASI VALIDASI EKSTERNAL (AMBANG DARI VALIDASI INTERNAL) SELESAI!")
     print("="*70)
     print(f"File Prediksi Per-Utterance : {preds_csv2}")
     print(f"File Metrik Komprehensif    : {metrics_csv2}")
@@ -244,7 +233,7 @@ def main():
     print(df_metrics[["model", "calibrated_thresh", "auc", "accuracy_std_0.50", "accuracy_calibrated", "recall_real_calibrated", "recall_fake_calibrated"]].to_string(index=False))
 
     # Breakdown per kategori (Calibrated E4a)
-    print("\n--- BREAKDOWN AKURASI E4a (CALIBRATED THRESHOLD 0.65) PER KATEGORI ---")
+    print("\n--- BREAKDOWN AKURASI E4a (AMBANG DARI VALIDASI INTERNAL) PER KATEGORI ---")
     if "pred_cal_E4a" in df_preds.columns:
         cat_acc = df_preds.groupby(["category", "label_str"])["correct_cal_E4a"].agg(["count", "mean"]).reset_index()
         cat_acc.columns = ["category", "ground_truth", "total_files", "accuracy_calibrated_E4a"]

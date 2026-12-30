@@ -157,27 +157,27 @@ Setiap speaker diuji pada 10 file audio (2 Real dan 8 Fake dari 4 generator klon
 
 | Nama Speaker | Gender | File Real | File Fake | Total File | Akurasi E4a | Akurasi B2 | Akurasi B3 | Akurasi B4 | Akurasi E4d |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Diqqy** | Laki-laki | 2 | 8 | 10 | 90.0% | 80.0% | 50.0% | 50.0% | **100.0%** |
-| **abe** | Laki-laki | 2 | 8 | 10 | 60.0% | 90.0% | 90.0% | 60.0% | 80.0% |
-| **fawwas** | Laki-laki | 2 | 8 | 10 | 90.0% | 70.0% | 90.0% | **100.0%** | **100.0%** |
-| **Furqon** | Laki-laki | 2 | 8 | 10 | 80.0% | 60.0% | 80.0% | 70.0% | 50.0% |
-| **Erpan** | Laki-laki | 2 | 8 | 10 | 80.0% | 90.0% | 70.0% | 70.0% | 70.0% |
-| **Farhan** | Laki-laki | 2 | 8 | 10 | 40.0% | 80.0% | 60.0% | 60.0% | 40.0% |
-| **Haikal** | Laki-laki | 2 | 8 | 10 | 40.0% | 80.0% | 80.0% | 80.0% | 40.0% |
-| **Ivang** | Laki-laki | 2 | 8 | 10 | 80.0% | 90.0% | **100.0%** | **100.0%** | 90.0% |
-| **Ilham** | Laki-laki | 2 | 8 | 10 | 70.0% | 90.0% | 90.0% | 90.0% | 50.0% |
-| **Alyak** | Perempuan | 2 | 8 | 10 | 60.0% | 90.0% | 90.0% | 90.0% | 70.0% |
-| **KakZiyyan** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | **100.0%** | 70.0% | 90.0% |
-| **nida** | Perempuan | 2 | 8 | 10 | 90.0% | **100.0%** | 90.0% | 80.0% | 90.0% |
-| **mama** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 90.0% | 80.0% | 90.0% |
-| **Selvi** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 50.0% | 20.0% | 80.0% |
-| **yasmin** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 90.0% | 80.0% | 90.0% |
-| **Wina** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 90.0% | 90.0% | 80.0% |
-| **Sheindy** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 80.0% | 70.0% | 80.0% |
+| **S03** | Laki-laki | 2 | 8 | 10 | 90.0% | 80.0% | 50.0% | 50.0% | **100.0%** |
+| **S01** | Laki-laki | 2 | 8 | 10 | 60.0% | 90.0% | 90.0% | 60.0% | 80.0% |
+| **S06** | Laki-laki | 2 | 8 | 10 | 90.0% | 70.0% | 90.0% | **100.0%** | **100.0%** |
+| **S07** | Laki-laki | 2 | 8 | 10 | 80.0% | 60.0% | 80.0% | 70.0% | 50.0% |
+| **S04** | Laki-laki | 2 | 8 | 10 | 80.0% | 90.0% | 70.0% | 70.0% | 70.0% |
+| **S05** | Laki-laki | 2 | 8 | 10 | 40.0% | 80.0% | 60.0% | 60.0% | 40.0% |
+| **S08** | Laki-laki | 2 | 8 | 10 | 40.0% | 80.0% | 80.0% | 80.0% | 40.0% |
+| **S10** | Laki-laki | 2 | 8 | 10 | 80.0% | 90.0% | **100.0%** | **100.0%** | 90.0% |
+| **S09** | Laki-laki | 2 | 8 | 10 | 70.0% | 90.0% | 90.0% | 90.0% | 50.0% |
+| **S02** | Perempuan | 2 | 8 | 10 | 60.0% | 90.0% | 90.0% | 90.0% | 70.0% |
+| **S11** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | **100.0%** | 70.0% | 90.0% |
+| **S13** | Perempuan | 2 | 8 | 10 | 90.0% | **100.0%** | 90.0% | 80.0% | 90.0% |
+| **S12** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 90.0% | 80.0% | 90.0% |
+| **S14** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 50.0% | 20.0% | 80.0% |
+| **S17** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 90.0% | 80.0% | 90.0% |
+| **S16** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 90.0% | 90.0% | 80.0% |
+| **S15** | Perempuan | 2 | 8 | 10 | 80.0% | 90.0% | 80.0% | 70.0% | 80.0% |
 
 ### Temuan Stabilitas Pembicara:
 - Sebagian besar speaker mencapai akurasi **80% – 100%**.
-- Variasi performa terjadi pada speaker dengan nada vokal yang sangat dinamis atau rekaman dengan background noise tinggi (seperti Farhan dan Haikal), di mana model spektral (B2/B3) lebih stabil dibanding model residual murni.
+- Variasi performa terjadi pada speaker dengan nada vokal yang sangat dinamis atau rekaman dengan background noise tinggi (seperti S05 dan S08), di mana model spektral (B2/B3) lebih stabil dibanding model residual murni.
 
 ## 5.2 Analisis Deteksi per-Algoritma Generator Deepfake
 - **E2TTS_Base (Diffusion-based):** Terdeteksi **100,0% Fake** oleh B1 & B2, dan **88,2%** oleh E4a. Model ini menghasilkan artefak residual glottal yang sangat khas.

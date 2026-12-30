@@ -26,7 +26,7 @@ Untuk menjamin transparansi akademik dan keterlacakan riwayat penelitian (*trace
 
 | Parameter Dataset | Sebelum Pembersihan (*Contaminated*) | Pasca-Pembersihan (*Clean Pipeline*) | Selisih Eliminasi | Keterangan |
 |---|---:|---:|---:|---|
-| **Berkas Rekap Mentah (`dataset_recap_raw.csv`)** | 17.908 berkas | **17.636 berkas** | -272 berkas | 170 berkas validasi + 102 berkas generator mama dieliminasi |
+| **Berkas Rekap Mentah (`dataset_recap_raw.csv`)** | 17.908 berkas | **17.636 berkas** | -272 berkas | 170 berkas validasi + 102 berkas generator milik S12 dieliminasi |
 | **Total Segmen 2 Detik (`split_manifest_2s.csv`)** | 55.576 chunk | **52.655 chunk** | -2.921 chunk | Seluruh chunk bocor dipindahkan dari direktori aktif |
 | **Split Data Latih (*Train*)** | 38.903 chunk | **36.861 chunk** | -2.042 chunk | Real: 19.451, Fake: 17.410 (bersih dari 17 penutur eksternal) |
 | **Split Data Validasi (*Validation*)** | 8.336 chunk | **7.882 chunk** | -454 chunk | Real: 4.168, Fake: 3.714 |
@@ -129,7 +129,7 @@ Dilakukan pencocokan menyeluruh terhadap seluruh 17 penutur pada evaluasi ekster
 
 #### Perintah yang Dijalankan:
 ```powershell
-python -c "import pandas as pd, re; df = pd.read_csv('skripsi_residual_modulasi/manifests/split_manifest_2s.csv'); recap = pd.read_csv('skripsi_residual_modulasi/results/dataset_recap_raw.csv'); speakers = ['abe', 'Diqqy', 'Erpan', 'Farhan', 'fawwas', 'Furqon', 'Haikal', 'Ilham', 'Ivang', 'Alyak', 'KakZiyyan', 'mama', 'nida', 'Selvi', 'Sheindy', 'Wina', 'yasmin'];
+python -c "import pandas as pd, re; df = pd.read_csv('skripsi_residual_modulasi/manifests/split_manifest_2s.csv'); recap = pd.read_csv('skripsi_residual_modulasi/results/dataset_recap_raw.csv'); speakers = ['S01', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S02', 'S11', 'S12', 'S13', 'S14', 'S15', 'S16', 'S17'];
 print('1. Kemunculan di dataset_recap_raw.csv:')
 for spk in speakers:
     cnt = recap['file_path'].str.lower().str.contains(spk.lower()).sum()
@@ -145,47 +145,47 @@ for spk in speakers:
 #### Output Mentah:
 ```text
 1. Kemunculan di dataset_recap_raw.csv:
-  abe        : 0 berkas sumber
-  Diqqy      : 0 berkas sumber
-  Erpan      : 0 berkas sumber
-  Farhan     : 0 berkas sumber
-  fawwas     : 0 berkas sumber
-  Furqon     : 0 berkas sumber
-  Haikal     : 0 berkas sumber
-  Ilham      : 0 berkas sumber
-  Ivang      : 0 berkas sumber
-  Alyak      : 0 berkas sumber
-  KakZiyyan  : 0 berkas sumber
-  mama       : 0 berkas sumber
-  nida       : 0 berkas sumber
-  Selvi      : 0 berkas sumber
-  Sheindy    : 0 berkas sumber
-  Wina       : 0 berkas sumber
-  yasmin     : 0 berkas sumber
+  S01        : 0 berkas sumber
+  S03      : 0 berkas sumber
+  S04      : 0 berkas sumber
+  S05     : 0 berkas sumber
+  S06     : 0 berkas sumber
+  S07     : 0 berkas sumber
+  S08     : 0 berkas sumber
+  S09      : 0 berkas sumber
+  S10      : 0 berkas sumber
+  S02      : 0 berkas sumber
+  S11  : 0 berkas sumber
+  S12       : 0 berkas sumber
+  S13       : 0 berkas sumber
+  S14      : 0 berkas sumber
+  S15    : 0 berkas sumber
+  S16       : 0 berkas sumber
+  S17     : 0 berkas sumber
 
 2. Kemunculan di split_manifest_2s.csv (sebagai penutur):
-  abe        : 0 chunk
-  Diqqy      : 0 chunk
-  Erpan      : 0 chunk
-  Farhan     : 0 chunk
-  fawwas     : 0 chunk
-  Furqon     : 0 chunk
-  Haikal     : 0 chunk
-  Ilham      : 0 chunk
-  Ivang      : 0 chunk
-  Alyak      : 0 chunk
-  KakZiyyan  : 0 chunk
-  mama       : 0 chunk
-  nida       : 0 chunk
-  Selvi      : 0 chunk
-  Sheindy    : 0 chunk
-  Wina       : 0 chunk
-  yasmin     : 0 chunk
+  S01        : 0 chunk
+  S03      : 0 chunk
+  S04      : 0 chunk
+  S05     : 0 chunk
+  S06     : 0 chunk
+  S07     : 0 chunk
+  S08     : 0 chunk
+  S09      : 0 chunk
+  S10      : 0 chunk
+  S02      : 0 chunk
+  S11  : 0 chunk
+  S12       : 0 chunk
+  S13       : 0 chunk
+  S14      : 0 chunk
+  S15    : 0 chunk
+  S16       : 0 chunk
+  S17     : 0 chunk
 ```
 
 #### Analisis Penutur Khusus:
-1. **17 Penutur Eksternal:** Seluruh 17 penutur (abe, Diqqy, Erpan, Farhan, fawwas, Furqon, Haikal, Ilham, Ivang, Alyak, KakZiyyan, mama, nida, Selvi, Sheindy, Wina, yasmin) mencatat angka **0 berkas sumber dan 0 chunk (0%)** pada dataset internal aktif.
-2. **Penutur Khusus `mama` (Ibu Penulis):** Seluruh berkas generator suara `Suara_mama` internal (33 berkas sumber di `Folder_dataset`) dan rekaman suara mama eksternal (8 berkas) telah dieliminasi 100% dari rekap dan manifest (`mama`: 0 chunk di train/val/test).
+1. **17 Penutur Eksternal:** Seluruh 17 penutur (S01, S03, S04, S05, S06, S07, S08, S09, S10, S02, S11, S12, S13, S14, S15, S16, S17) mencatat angka **0 berkas sumber dan 0 chunk (0%)** pada dataset internal aktif.
+2. **Penutur Khusus `S12`:** Seluruh berkas generator suara miliknya internal (33 berkas sumber di `Folder_dataset`) dan rekaman suara S12 eksternal (8 berkas) telah dieliminasi 100% dari rekap dan manifest (`S12`: 0 chunk di train/val/test).
 3. **Korpus RAVDESS dan UserLibri:** Tetap utuh sebagai korpus dasar (5.355 chunk RAVDESS dari 24 aktor emosi bahasa Inggris dan 31.189 chunk UserLibri bacaan buku audio bahasa Inggris). Korpus ini memiliki **0 tumpang tindih penutur** dengan 17 penutur lokal Indonesia.
 
 ---
@@ -232,7 +232,7 @@ python -c "import pandas as pd, hashlib; recap = pd.read_csv('skripsi_residual_m
 #### Hasil Pencocokan Audit:
 1. **170 berkas sumber validasi:** Berhasil dieliminasi 100% dari rekap aktif (`len(v_recap) = 0`). **[TERVERIFIKASI BERSIH]**
 2. **460 chunk turunan validasi:** Berhasil dieliminasi 100% dari manifest aktif (`len(v_manifest) = 0`). **[TERVERIFIKASI BERSIH]**
-3. **Filter Permanen Preprocessing:** Skrip `skripsi_residual_modulasi/src/prepare_dataset.py` telah diperbarui dengan klausa penyaringan permanen terhadap folder `suara_untuk_validasi` dan `suara_mama` sehingga pembuatan ulang manifest di masa depan tidak akan menyerap kembali data evaluasi eksternal. **[TERVERIFIKASI TERKUNCI]**
+3. **Filter Permanen Preprocessing:** Skrip `skripsi_residual_modulasi/src/prepare_dataset.py` telah diperbarui dengan klausa penyaringan permanen terhadap folder `suara_untuk_validasi` dan folder satu penutur eksternal sehingga pembuatan ulang manifest di masa depan tidak akan menyerap kembali data evaluasi eksternal. **[TERVERIFIKASI TERKUNCI]**
 
 ---
 

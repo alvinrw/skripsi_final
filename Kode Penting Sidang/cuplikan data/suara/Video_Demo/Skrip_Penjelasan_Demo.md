@@ -1,7 +1,7 @@
 # Skrip penjelasan demo DeepGuard (Bahasa Indonesia)
 
-Video: `Demo_DeepGuard_KakZiyyan.mp4` (±2 menit 15 detik, tanpa suara; penjelasan berupa caption di bagian bawah).
-Penutur: KakZiyyan saja. Model utama **B4**, pembanding **E4e**. File: `Kakziyyan_real\Suaraindo_kakziyyan.ogg` (real) dan `KakZiyyan_fake\F5TTS_Base_apin.wav` (fake).
+Video: `Demo_DeepGuard_S11.mp4` (±2 menit 15 detik, tanpa suara; penjelasan berupa caption di bagian bawah).
+Penutur: S11 saja. Model utama **B4**, pembanding **E4e**. File: `S11_real\Suaraindo_S11.ogg` (real) dan `S11_fake\F5TTS_Base_apin.wav` (fake).
 
 ## Alur dan narasi (bisa dibacakan langsung saat demo langsung)
 1. **Pembuka (0:00)** – Demo ini hanya ilustrasi cara kerja web, bukan bukti akurasi. Bukti akurasi penelitian ada di Bab 6.
@@ -17,4 +17,4 @@ Penutur: KakZiyyan saja. Model utama **B4**, pembanding **E4e**. File: `Kakziyya
 
 ## Catatan kejujuran
 - Angka di video adalah hasil satu kali jalan nyata di web (P(deepfake) sedikit berbeda dari catatan 0,27/0,55/0,72/0,82 karena dibulatkan/ekstraksi ulang).
-- Jangan klaim akurasi dari 2 file ini. Fake cadangan (E2TTS_Base_apin.wav) tidak dipakai; VoxCPM_kakziyyan_en.mp3 sengaja dihindari.
+- Jangan klaim akurasi dari 2 file ini. Fake cadangan (E2TTS_Base_apin.wav) tidak dipakai; VoxCPM_S11_en.mp3 sengaja dihindari.
