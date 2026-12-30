@@ -129,3 +129,12 @@ desktop.ini
 *.bak
 logs/
 **/logs/
+
+# ============================================================
+# 11. TIDAK DIKIRIM KE REPO PUBLIK
+# ============================================================
+# Melebihi batas 100MB GitHub (buat ulang dengan Test Koefisien/kode/1_ekstrak_40_koefisien.py)
+Test Koefisien/data/fitur_40_koefisien.npz
+# Catatan latihan sidang pribadi
+Test Koefisien/Jawaban_Sidang.docx
+Kode Penting Sidang/00_PETA_BACA.md
